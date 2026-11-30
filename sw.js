@@ -1,4 +1,4 @@
-const cacheName = 'digital-deck-1.1.0';
+const cacheName = 'digital-deck-1.1.1';
 const shell = ['./index.html', './app.js', './style.css', './manifest.json', './icon-192.png', './icon-512.png'];
 const urls = shell.map(path => new URL(path, self.registration.scope).href);
 

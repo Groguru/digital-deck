@@ -14,13 +14,12 @@
 <main>
 <header><h1>Digital <span>Deck</span> <small>V1.1</small></h1><label class="file">Ouvrir un morceau<input id="file" type="file" accept="audio/*,.flac,.ogg,.m4a,.wav,.mp3"></label></header>
 <section class="deck" aria-label="Platine">
+<div class="deck-main">
 <div class="track"><strong id="track">Aucun morceau chargé</strong><output id="time">0:00 / 0:00</output></div>
 <div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position dans le morceau" disabled></div>
 <div class="transport"><button id="play" disabled>Lecture</button><button id="cue" disabled>CUE</button><button id="setCue" disabled>Poser le cue</button></div>
 <div class="controls">
 <section aria-label="Réglage de vitesse">
-<div class="row"><label for="pitch">Pitch vinyle</label><output id="pitchValue">+0,00 %</output></div>
-<input id="pitch" type="range" min="-8" max="8" step="0.01" value="0">
 <div class="row"><label for="fine">Réglage précis (%)</label><input id="fine" type="number" min="-8" max="8" step="0.01" value="0.00" inputmode="decimal"></div>
 <div class="ranges" aria-label="Plage du pitch"><button data-range="4" aria-pressed="false">±4 %</button><button data-range="8" aria-pressed="true">±8 %</button><button data-range="16" aria-pressed="false">±16 %</button></div>
 <div class="bend"><button data-bend="-1" disabled aria-label="Ralentir momentanément">− Bend</button><button data-bend="1" disabled aria-label="Accélérer momentanément">+ Bend</button></div>
@@ -30,6 +29,15 @@
 <label for="liveBpm">BPM actuel</label><output id="liveBpm" aria-live="off">—</output>
 </section>
 </div>
+</div>
+<aside class="pitch-fader" aria-label="Fader de pitch">
+<label for="pitch">Pitch</label>
+<output id="pitchValue" for="pitch fine">+0,00 %</output>
+<div class="fader-track">
+<div class="fader-scale" aria-hidden="true"><span>−</span><span>0</span><span>+</span></div>
+<input id="pitch" type="range" min="-8" max="8" step="0.01" value="0" aria-orientation="vertical">
+</div>
+</aside>
 </section>
 <footer><label><input id="wake" type="checkbox"> Garder l’écran allumé</label><span id="offline"></span></footer>
 <p id="status" role="status"></p>

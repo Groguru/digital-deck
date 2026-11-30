@@ -8,6 +8,8 @@ h1 { margin:0; font-size:clamp(26px,5vw,42px); letter-spacing:-.06em; }
 h1 span, #pitchValue, #liveBpm { color:#baff68; }
 small { color:#b1bdc5; font-size:.4em; letter-spacing:0; }
 .deck { background:#1a2127; border:1px solid #384650; border-radius:22px; padding:clamp(13px,3vw,26px); }
+.deck { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(8px,2vw,18px); }
+.deck-main { min-width:0; }
 .track { margin-bottom:12px; }
 #track { overflow-wrap:anywhere; min-width:0; }
 output { font-variant-numeric:tabular-nums; }
@@ -28,7 +30,12 @@ button:disabled { opacity:.48; cursor:default; }
 .file:focus-within, :focus-visible { outline:2px solid #baff68; outline-offset:3px; }
 .controls { margin-top:18px; display:grid; grid-template-columns:2fr 1fr; gap:12px; }
 .controls section { min-width:0; border:1px solid #3b4852; border-radius:12px; padding:12px; }
-#pitch { width:100%; min-height:44px; margin:0; }
+.pitch-fader { display:grid; grid-template-rows:auto auto minmax(0,1fr); justify-items:center; gap:8px; min-width:78px; padding:12px 5px; border:1px solid #3b4852; border-radius:12px; background:#11181d; }
+.pitch-fader label { font-weight:650; }
+#pitchValue { white-space:nowrap; font-size:.82rem; }
+.fader-track { display:flex; align-self:stretch; padding-block:2px; }
+.fader-scale { display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding-block:5px; width:18px; color:#c0cdd6; font-variant-numeric:tabular-nums; }
+#pitch { writing-mode:vertical-lr; direction:ltr; width:44px; height:100%; min-height:160px; margin:0; cursor:ns-resize; touch-action:none; }
 #fine { width:110px; }
 .tempo { display:grid; align-content:start; gap:10px; }
 #liveBpm { font-size:2rem; }
@@ -36,3 +43,9 @@ button:disabled { opacity:.48; cursor:default; }
 footer { margin-top:14px; }
 footer label { min-height:44px; display:flex; align-items:center; gap:7px; }
 @media (max-width:560px) { .controls { grid-template-columns:1fr; } .tempo { grid-template-columns:1fr 1fr; align-items:center; } }
+@media (max-width:430px) {
+  .transport { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #setCue { grid-column:1 / -1; }
+  .ranges button { padding-inline:2px; font-size:.85rem; }
+  .tempo { grid-template-columns:1fr; }
+}
