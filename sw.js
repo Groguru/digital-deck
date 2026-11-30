@@ -1,5 +1,5 @@
-const cacheName = 'digital-deck-1.1.1';
-const shell = ['./index.html', './app.js', './style.css', './manifest.json', './icon-192.png', './icon-512.png'];
+const cacheName = 'digital-deck-1.1.2';
+const shell = ['./index.html', './app.js', './style.css?v=1.1.2', './manifest.json', './icon-192.png', './icon-512.png'];
 const urls = shell.map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener('install', event => {

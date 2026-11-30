@@ -33,9 +33,9 @@ button:disabled { opacity:.48; cursor:default; }
 .pitch-fader { display:grid; grid-template-rows:auto auto minmax(0,1fr); justify-items:center; gap:8px; min-width:78px; padding:12px 5px; border:1px solid #3b4852; border-radius:12px; background:#11181d; }
 .pitch-fader label { font-weight:650; }
 #pitchValue { white-space:nowrap; font-size:.82rem; }
-.fader-track { display:flex; align-self:stretch; padding-block:2px; }
-.fader-scale { display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding-block:5px; width:18px; color:#c0cdd6; font-variant-numeric:tabular-nums; }
-#pitch { writing-mode:vertical-lr; direction:ltr; width:44px; height:100%; min-height:160px; margin:0; cursor:ns-resize; touch-action:none; }
+.fader-track { --fader-length: 224px; position:relative; width:62px; height:var(--fader-length); }
+.fader-scale { display:flex; flex-direction:column; justify-content:space-between; align-items:center; height:100%; padding-block:3px; width:18px; color:#c0cdd6; font-variant-numeric:tabular-nums; }
+#pitch { position:absolute; top:50%; left:40px; direction:ltr; width:var(--fader-length); height:44px; margin:0; transform:translate(-50%,-50%) rotate(90deg); cursor:ns-resize; touch-action:none; }
 #fine { width:110px; }
 .tempo { display:grid; align-content:start; gap:10px; }
 #liveBpm { font-size:2rem; }
